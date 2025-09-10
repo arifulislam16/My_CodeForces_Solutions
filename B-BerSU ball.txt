@@ -1,0 +1,21 @@
+#include<bits/stdc++.h>
+using namespace std;
+int main(int argc, char const *argv[])
+{
+  //cout<<"ready\n";
+  ios_base::sync_with_stdio(false);cin.tie(0);cout.tie(0);
+  int n,m;cin>>n;int arr[n];
+  for(int i=0;i<n;i++){cin>>arr[i];}
+    cin>>m;int brr[m];for(int i=0;i<m;i++){cin>>brr[i];}
+  sort(arr,arr+n);sort(brr,brr+m);
+  int fi=0,cnt=0;
+  for(int i=0;i<n;i++){
+    for(int j=fi;j<m;j++){
+      if(abs(arr[i]-brr[j])<=1){
+        cnt++;fi=j+1;break;
+      }
+    }
+  }
+  cout<<cnt;
+  return 0;
+}
